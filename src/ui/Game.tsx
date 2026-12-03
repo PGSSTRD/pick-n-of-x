@@ -168,7 +168,7 @@ export function Game({ content, config }: GameProps) {
     const completing = selected.isTarget &&
       state.foundPositions.length + 1 === trial.targetCount;
 
-    setStatusMessage(selected.isTarget ? "Found" : "Try another");
+    setStatusMessage(selected.isTarget ? "" : "Try another");
     statusRef.current?.focus();
     emitEvent(
       config,
@@ -211,11 +211,6 @@ export function Game({ content, config }: GameProps) {
     <main className={`game-shell game-${state.status}`} aria-label="Pick N of X game">
       <h1 className="sr-only">Pick N of X</h1>
       <div className="machine" aria-label={`Level ${levelNumber}`}>
-        <div className="machine-top" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
         <section className="game-grid" aria-label="Nine choice game board">
           {state.displayedCells.map((cell) => {
             const found = state.foundPositions.includes(cell.position);
@@ -239,9 +234,10 @@ export function Game({ content, config }: GameProps) {
                 aria-label={`${cell.stimulus}, row ${cell.row + 1}, column ${cell.column + 1}${found ? ", found" : foil ? ", try another" : ""}`}
                 data-position={cell.position}
               >
-                <span className="cell-stimulus">{cell.stimulus}</span>
-                {found && <span className="state-icon" aria-hidden="true">✓</span>}
-                {foil && <span className="state-icon" aria-hidden="true">×</span>}
+                <span className="cell-face">
+                  <span className="cell-stimulus">{cell.stimulus}</span>
+                  {foil && <span className="state-icon" aria-hidden="true">×</span>}
+                </span>
               </button>
             );
           })}

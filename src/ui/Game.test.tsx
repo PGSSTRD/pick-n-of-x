@@ -52,6 +52,7 @@ describe("Game UI", () => {
     fireEvent.click(target);
     expect(target).toHaveClass("is-found");
     expect(target).toBeDisabled();
+    expect(target.querySelector(".cell-face")).toHaveClass("cell-face");
     await act(async () => {
       await vi.advanceTimersByTimeAsync(400);
     });

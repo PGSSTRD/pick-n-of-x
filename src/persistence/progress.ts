@@ -144,6 +144,20 @@ export function restoreProgress(
       foundPositions: saved.foundPositions,
     };
   }
+  if (saved.foundPositions.length === trial.targetCount) {
+    return {
+      ...shuffled,
+      status: "celebrating",
+      levelIndex: saved.levelIndex,
+      trialIndex: saved.trialIndex,
+      trials: actualTrials,
+      displayedCells: displayedCells.filter(
+        (cell): cell is NonNullable<typeof cell> => cell !== null,
+      ),
+      foundPositions: saved.foundPositions,
+      feedbackPosition: null,
+    };
+  }
   return {
     ...shuffled,
     status: "awaiting-selection",

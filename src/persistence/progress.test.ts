@@ -41,6 +41,16 @@ describe("progress persistence", () => {
     expect(loadProgress("english", content)).toBeNull();
   });
 
+  it("restores a completed target set as celebrating instead of awaiting foils", () => {
+    const state = createGame(content, () => 0.2);
+    const targetPositions = state.displayedCells
+      .filter((cell) => cell.isTarget)
+      .map((cell) => cell.position);
+    saveProgress("english", { ...state, status: "celebrating", foundPositions: targetPositions });
+    const restored = restoreProgress(content, loadProgress("english", content));
+    expect(restored?.status).toBe("celebrating");
+  });
+
   it("keeps storage failures non-fatal", () => {
     vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
       throw new Error("blocked");
