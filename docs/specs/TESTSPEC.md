@@ -208,20 +208,18 @@ Level `003` requires all target stimuli to normalize to one exact three-letter w
 
 With configured `trialsPerLevel = Y`, reject missing levels or a level with fewer/more trials than `Y`.
 
-### T-CONT-020 - Current production JSON diagnostic snapshot
+### T-CONT-020 - Current production JSON snapshot
 
-Run the parser against the exact supplied `content/lang/english/pick_n_x.json`.
+Run the parser against the exact supplied `content/lang/english/pick_n_x.json` with one trial per level.
 
-Assert diagnostics include at least:
+Assert parsing succeeds and:
 
-- duplicate `object_id` `"p"`;
-- unknown `"a"` object reference;
-- duplicate `"t"` foil in trial 001;
-- `"target_array"` string in trial 003;
-- incomplete/invalid rule coverage;
-- configured level coverage failure.
-
-The test shall verify that diagnostics are surfaced and no corrected model is returned.
+- levels 001, 002, and 003 each contain one valid trial;
+- every object reference exists;
+- Level 001 contains four uppercase `A` targets;
+- Level 002 contains mixed-case `A/a` targets;
+- Level 003 contains three repeated `cat` targets;
+- every grid has nine positions and unique foils.
 
 ### T-CONT-021 - Path safety
 

@@ -170,16 +170,9 @@ Rule-specific validation:
 
 ### 3.5 Supplied-content baseline
 
-The exact supplied file shall produce diagnostics, at minimum, for:
+The supplied file passes validation for one trial per level. It contains a valid uppercase-letter trial, mixed-case letter trial, and repeated three-letter-word trial.
 
-- duplicate `"p"` object definition;
-- undefined `"a"` references;
-- repeated `"t"` foil in trial `001`;
-- non-array `target_array` in trial `003`;
-- incomplete rule coverage and trial-count coverage;
-- inability to prove the `001` uppercase rule from lowercase `"a"`.
-
-The production builder shall fail validation. A development fixture harness may use corrected fixtures, but shall not mutate or silently reinterpret this file.
+If the configured `Y` exceeds one, production validation shall fail until that many valid trials exist for every level. A development fixture harness shall not mutate or silently reinterpret this file.
 
 ## 4. Trial construction
 

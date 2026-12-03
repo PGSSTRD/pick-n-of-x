@@ -1,6 +1,14 @@
 {
 	"object_list": [
 		{
+			"object_id" : "a",
+			"stimulus" : "a"
+		},
+		{
+			"object_id" : "A",
+			"stimulus" : "A"
+		},
+		{
 			"object_id" : "c",
 			"stimulus" : "c"
 		},{
@@ -24,9 +32,6 @@
 		},{
 			"object_id" : "s",
 			"stimulus" : "s"
-		},{
-			"object_id" : "p",
-			"stimulus" : "p"
 		},{
 			"object_id" : "z",
 			"stimulus" : "z"
@@ -82,35 +87,35 @@
 			"trial_id" : "002",
 			"level_id" : "002",
 			"target_array_size" : "4",
-			"target_array" : ["cat","bat","mat","nat"],
+			"target_array" : ["A","a","A","a"],
 			"obj_array" : [
 				{
 					"pos" : ["0", "0"],
-					"obj_id" : "cat"
+					"obj_id" : "A"
 				},{
 					"pos" : ["0","1"],
-					"obj_id" : "bat"
+					"obj_id" : "a"
 				},{
 					"pos" : ["1","0"],
-					"obj_id" : "mat"
+					"obj_id" : "A"
 				},{
 					"pos" : ["1","1"],
-					"obj_id" : "nat"
+					"obj_id" : "a"
 				},{
 					"pos" : ["0","2"],
-					"obj_id" : "man"
+					"obj_id" : "c"
 				},{
 					"pos" : ["1","2"],
-					"obj_id" : "pam"
+					"obj_id" : "m"
 				},{
 					"pos" : ["2","0"],
-					"obj_id" : "pan"
+					"obj_id" : "n"
 				},{
 					"pos" : ["2","1"],
-					"obj_id" : "can"
+					"obj_id" : "t"
 				},{
 					"pos" : ["2","2"],
-					"obj_id" : "bam"
+					"obj_id" : "p"
 				}
 			]
 		},
@@ -118,20 +123,20 @@
 			"trial_id" : "001",
 			"level_id" : "001",
 			"target_array_size" : "4",
-			"target_array" : ["a","a","a","a"],
+			"target_array" : ["A","A","A","A"],
 			"obj_array" : [
 				{
 					"pos" : ["0", "0"],
-					"obj_id" : "a"
+					"obj_id" : "A"
 				},{
 					"pos" : ["0","1"],
-					"obj_id" : "a"
+					"obj_id" : "A"
 				},{
 					"pos" : ["1","0"],
-					"obj_id" : "a"
+					"obj_id" : "A"
 				},{
 					"pos" : ["1","1"],
-					"obj_id" : "c"
+					"obj_id" : "A"
 				},{
 					"pos" : ["0","2"],
 					"obj_id" : "t"
@@ -143,7 +148,7 @@
 					"obj_id" : "m"
 				},{
 					"pos" : ["2","1"],
-					"obj_id" : "t"
+					"obj_id" : "c"
 				},{
 					"pos" : ["2","2"],
 					"obj_id" : "s"
@@ -154,7 +159,7 @@
 			"trial_id" : "003",
 			"level_id" : "003",
 			"target_array_size" : "3",
-			"target_array" : "cat",
+			"target_array" : ["cat","cat","cat"],
 			"obj_array" : [
 				{
 					"pos" : ["0", "0"],

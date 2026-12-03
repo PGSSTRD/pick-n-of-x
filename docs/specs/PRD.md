@@ -143,19 +143,13 @@ The file shall remain English-only for MVP.
 
 ### 7.1 Current supplied-content status
 
-The supplied JSON is syntactically valid after the trailing-comma correction, but it is not a valid MVP release content pack.
+The supplied JSON now passes structural and semantic validation for one trial per level. It provides:
 
-Known blockers that the validator shall report:
+- one valid Level 001 uppercase-letter trial;
+- one valid Level 002 mixed-case letter trial;
+- one valid Level 003 repeated-word trial.
 
-- `object_id` `"p"` is duplicated in `object_list`;
-- `"a"` is referenced by trial `001` but is not defined in `object_list`;
-- trial `001` has repeated foil `"t"`, violating foil uniqueness;
-- trial `003` declares `target_array` as the string `"cat"` instead of an array;
-- the three trials are assigned only once and do not define a configurable trial set for all three levels;
-- level and trial IDs are strings while the conceptual source describes them as numbers; the parser may normalize integer strings but must not accept malformed numeric values;
-- the supplied content does not show the required uppercase/mixed-case letter coverage clearly enough to prove the intended equivalence rule.
-
-These findings make engine development and tests possible, but block a production release. The game shall never replace missing content with guessed letters, inferred targets, or fabricated objects.
+The file supports `Y = 1`. Any larger `Y` requires that many valid trials per level. Final media, the approved value of `Y`, and deployment identifiers remain release decisions.
 
 ## 8. UX and accessibility requirements
 
