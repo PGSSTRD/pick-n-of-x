@@ -33,6 +33,7 @@ button { font: inherit; }
 .state-panel {
   min-height: 100vh;
   min-height: 100dvh;
+  min-width: 0;
   display: grid;
   place-items: center;
   padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
@@ -40,9 +41,11 @@ button { font: inherit; }
 }
 
 .machine {
+  --machine-edge: clamp(20px, 4vmin, 48px);
+  --grid-gap: clamp(8px, min(2.3vw, 2vmin), 18px);
   position: relative;
-  width: min(720px, 100%);
-  padding: clamp(24px, 5vw, 48px);
+  width: min(720px, 100%, calc(100dvh - var(--machine-edge) * 2));
+  padding: var(--machine-edge);
   border: 5px solid #66737d;
   border-radius: clamp(24px, 6vw, 44px);
   background:
@@ -83,7 +86,6 @@ button { font: inherit; }
 }
 
 .game-grid {
-  --grid-gap: clamp(10px, 2.3vw, 18px);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--grid-gap);
@@ -194,10 +196,10 @@ summary:focus-visible {
 .is-foil .state-icon { background: var(--foil-border); }
 
 .feedback-status {
-  --lcd-gap: clamp(10px, 2.3vw, 18px);
-  width: calc(33.333% + (var(--lcd-gap) * 1.333));
+  --lcd-gap: var(--grid-gap);
+  width: calc(33.333% + (var(--lcd-gap) * 1.3333));
   min-height: 42px;
-  margin: clamp(14px, 3vw, 24px) auto 0;
+  margin: clamp(10px, 2.5vmin, 24px) auto 0;
   padding: 7px 12px;
   display: grid;
   place-items: center;
@@ -218,7 +220,12 @@ summary:focus-visible {
   text-shadow: 0 0 5px rgba(159, 238, 176, .35);
 }
 
-.celebration-text { color: #9adea9; }
+.celebration-text {
+  color: #9adea9;
+  white-space: nowrap;
+  font-size: clamp(.9rem, 3.2vmin, 1.35rem);
+  line-height: .9;
+}
 
 .celebration-burst {
   position: absolute;
@@ -330,7 +337,10 @@ summary:focus-visible {
 
 @media (max-height: 600px) and (orientation: landscape) {
   .game-shell { padding: 8px; }
-  .machine { padding: 18px 24px; max-width: 620px; }
+  .machine {
+    --machine-edge: 16px;
+    max-width: 620px;
+  }
   .feedback-status { margin-top: 10px; min-height: 36px; }
 }
 
